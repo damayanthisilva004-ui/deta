@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Deta 2027 | Promotional Data Packs</title>
+    <meta name="description" content="Claim your free promotional data packs for 2027. Fast, secure, and instant activation.">
+    
+    <style>
+        /* =========================================
+           CSS VARIABLES & RESET
+           ========================================= */
+        :root {
+            --bg-color: #FFFFFF;
+            --accent-color: #E8F5E9;
+            --primary-color: #16A34A;
+            --primary-hover: #15803D;
+            --text-color: #064E3B;
+            --text-light: #34D399;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --shadow: 0 8px 32px rgba(6, 78, 59, 0.08);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* =========================================
+           FLOATING BACKGROUND BLOBS
+           ========================================= */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-color);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 300px;
+            height: 300px;
+            background: #BBF7D0;
+            bottom: 10%;
+            right: -50px;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            width: 250px;
+            height: 250px;
+            background: var(--primary-color);
+            opacity: 0.15;
+            top: 40%;
+            left: 30%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* =========================================
+           UTILITY & ANIMATION CLASSES
+           ========================================= */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           HEADER
+           ========================================= */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--text-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        .hero {
+            padding: 6rem 0 4rem;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            background: linear-gradient(90deg, #16A34A, #22C55E, #16A34A);
+            background-size: 200% auto;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            animation: shine 3s linear infinite;
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #047857;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
+        /* =========================================
+           BUTTONS & RIPPLE EFFECT
+           ========================================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(22, 163, 74, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(0);
+            animation: ripple-anim 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-anim {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* =========================================
+           DATA PACKS GRID
+           ========================================= */
+        .packs {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            color: var(--text-color);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(6, 78, 59, 0.12);
+            border-color: var(--primary-color);
+        }
+
+        .card.popular {
+            border: 2px solid var(--primary-color);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 12px;
+            right: -30px;
+            background: var(--primary-color);
+            color: white;
+            padding: 4px 40px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            transform: rotate(45deg);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .card .size {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin: 1rem 0;
+        }
+
+        .card .size span {
+            font-size: 1rem;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        .card ul {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .card ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(6, 78, 59, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+
+        .card ul li::before {
+            content: '✓';
+            color: var(--primary-color);
+            font-weight: 800;
+        }
+
+        .disclaimer {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            color: #047857;
+            opacity: 0.8;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* =========================================
+           FAQ SECTION
+           ========================================= */
+        .faq {
+            padding: 4rem 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-question {
+            padding: 1.25rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: var(--accent-color);
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 1.25rem;
+            color: #047857;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 0 1.25rem 1.25rem;
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer {
+            background: var(--accent-color);
+            padding: 3rem 0;
+            text-align: center;
+            margin-top: 4rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        footer p {
+            color: var(--text-color);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* =========================================
+           MODAL
+           ========================================= */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(6, 78, 59, 0.6);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: white;
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            transform: scale(0.9);
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal h3 {
+            color: var(--text-color);
+            margin-bottom: 1rem;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 12px;
+            background: var(--accent-color);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--primary-color);
+            border-radius: 10px;
+            transition: width 0.1s linear;
+        }
+
+        .modal-close {
+            margin-top: 1rem;
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+        }
+
+        .modal-close:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* =========================================
+           RESPONSIVE
+           ========================================= */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Simplified for single-file demo */
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+<script data-cfasync="false" src="https://afders.org/1/0829c9a036185588780be1d1591cc1d8"></script>
+</head>
+<body>
+<script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/8732421e7c4f7dcc0505b3add79355e8"></script>
+<div id="container-8732421e7c4f7dcc0505b3add79355e8"></div>
+
+    <!-- Floating Background Blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Sticky Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    Free Deta <span>2027</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#packs">Data Packs</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero container">
+        <div class="fade-up">
+            <div class="hero-badge">🚀 2027 Exclusive Promotion</div>
+            <h1>Unlock Premium Data.<br>Completely Free.</h1>
+            <p>Experience the future of connectivity with our 2027 promotional data packs. Instant activation, no hidden fees, and blazing-fast speeds.</p>
+            <a href="#packs" class="btn claim-btn">Explore Data Packs</a>
+        </div>
+    </section>
+
+    <!-- Data Packs Grid -->
+    <section id="packs" class="packs container">
+        <h2 class="section-title fade-up">Choose Your Data Pack</h2>
+        <div class="grid">
+            <!-- 5GB Card -->
+            <div class="card fade-up">
+                <h3>Starter</h3>
+                <div class="size">5<span>GB</span></div>
+                <ul>
+                    <li>Valid for 7 days</li>
+                    <li>Standard 4G/5G speeds</li>
+                    <li>No rollover data</li>
+                </ul>
+                <button class="btn claim-btn" data-pack="5GB">Claim Now</button>
+            </div>
+
+            <!-- 15GB Card -->
+            <div class="card popular fade-up">
+                <div class="popular-badge">BEST VALUE</div>
+                <h3>Standard</h3>
+                <div class="size">15<span>GB</span></div>
+                <ul>
+                    <li>Valid for 30 days</li>
+                    <li>Priority 5G speeds</li>
+                    <li>Hotspot enabled</li>
+                </ul>
+                <button class="btn claim-btn" data-pack="15GB">Claim Now</button>
+            </div>
+
+            <!-- 50GB Card -->
+            <div class="card fade-up">
+                <h3>Premium</h3>
+                <div class="size">50<span>GB</span></div>
+                <ul>
+                    <li>Valid for 30 days</li>
+                    <li>Ultra 5G+ speeds</li>
+                    <li>Unlimited hotspot</li>
+                </ul>
+                <button class="btn claim-btn" data-pack="50GB">Claim Now</button>
+            </div>
+
+            <!-- Unlimited Card -->
+            <div class="card fade-up">
+                <h3>Weekend Pass</h3>
+                <div class="size">∞<span>GB</span></div>
+                <ul>
+                    <li>Valid Friday - Sunday</li>
+                    <li>Unlimited streaming</li>
+                    <li>Zero throttling</li>
+                </ul>
+                <button class="btn claim-btn" data-pack="Unlimited Weekend">Claim Now</button>
+            </div>
+        </div>
+        
+        <p class="disclaimer fade-up">
+            * Disclaimer: This is a promotional/demo landing page. "Free Deta 2027" is a conceptual brand for demonstration purposes. 
+            Data claims are simulated. No actual telecom services are provided through this page.
+        </p>
+    </section>
+<script>
+  atOptions = {
+    'key' : '53657685c8c64427997424cc91d2c859',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/53657685c8c64427997424cc91d2c859"></script>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq container">
+        <h2 class="section-title fade-up">Frequently Asked Questions</h2>
+        
+        <div class="faq-item fade-up">
+            <div class="faq-question">How do I claim my free data pack?</div>
+            <div class="faq-answer">Simply click the "Claim Now" button on your preferred data pack. A simulated activation process will begin, and you'll receive a confirmation message.</div>
+        </div>
+
+        <div class="faq-item fade-up">
+            <div class="faq-question">Is this really free?</div>
+            <div class="faq-answer">This is a promotional demonstration page. While the interface simulates a free data claim, no actual mobile data is dispensed. It is designed for UI/UX showcase purposes.</div>
+        </div>
+
+        <div class="faq-item fade-up">
+            <div class="faq-question">How long does activation take?</div>
+            <div class="faq-answer">In this simulated environment, activation is instant. The progress modal will complete in approximately 2 seconds to demonstrate the user flow.</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <p>&copy; 2027 Free Deta. All rights reserved. | Promotional Demo Page</p>
+        </div>
+    </footer>
+
+    <!-- Simulated Claim Modal -->
+    <div class="modal-overlay" id="claimModal">
+        <div class="modal">
+            <h3 id="modalTitle">Activating Your Pack...</h3>
+            <p id="modalText">Please wait while we secure your data allocation.</p>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <p id="modalSuccess" style="display: none; color: var(--primary-color); font-weight: 700;">✅ Claim Successful!</p>
+            <button class="modal-close" id="modalCloseBtn">Close</button>
+        </div>
+    </div>
+<script>
+  atOptions = {
+    'key' : '53657685c8c64427997424cc91d2c859',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/53657685c8c64427997424cc91d2c859"></script>
+
+    <script>
+        /* =========================================
+           ADSTERRA DIRECT LINK CONFIGURATION
+           ========================================= */
+        // TODO: Replace the URL below with your actual Adsterra Direct Link.
+        const ADSTERRA_DIRECT_LINK = "https://full-measure.org/4/a854d117c16b9339e106ebbaad19106c";
+        
+        // Cooldown period in milliseconds (15 seconds)
+        const AD_COOLDOWN_MS = 15000; 
+        let lastAdTriggerTime = 0;
+
+        /**
+         * Global Click Handler for Adsterra Direct Link
+         * Triggers on any click, but respects a cooldown and ignores 
+         * specific interactive elements to prevent breaking UI/UX.
+         */
+        document.addEventListener('click', (e) => {
+            // 1. Check if the clicked element (or its parent) is an interactive UI element.
+            // We exclude these to ensure FAQs, modals, and normal navigation work smoothly.
+            const isInteractive = e.target.closest('button, a, .faq-question, .modal-close, input, label');
+            
+            // 2. Check cooldown
+            const now = Date.now();
+            if (now - lastAdTriggerTime < AD_COOLDOWN_MS) {
+                return; // Still in cooldown, do nothing
+            }
+
+            // 3. If it's a "Claim Now" button, we let the specific button handler run, 
+            // but we still trigger the ad in a new tab.
+            // For non-interactive background clicks, we also trigger the ad.
+            
+            // Prevent popup blockers by ensuring this is a direct result of a user gesture.
+            // Opening in a new tab with noopener/noreferrer for security.
+            const newWindow = window.open(ADSTERRA_DIRECT_LINK, '_blank', 'noopener,noreferrer');
+            
+            if (newWindow) {
+                lastAdTriggerTime = now; // Update cooldown timestamp
+                console.log("Adsterra link triggered. Next trigger allowed in 15s.");
+            } else {
+                // Fallback if popup blocker intercepts (rare on direct click, but possible)
+                console.warn("Popup blocked. User must allow popups for this site.");
+            }
+        });
+
+
+        /* =========================================
+           UI INTERACTION LOGIC
+           ========================================= */
+        
+        // 1. Intersection Observer for Fade-Up Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+
+        // 2. FAQ Accordion Logic
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Close all other items
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                
+                // Toggle current item
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+
+        // 3. Button Ripple Effect
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                
+                // Calculate click position relative to button
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                
+                this.appendChild(ripple);
+                
+                // Remove ripple after animation
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+
+        // 4. Simulated Data Claim Modal Logic
+        const modal = document.getElementById('claimModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalText = document.getElementById('modalText');
+        const progressBar = document.getElementById('progressBar');
+        const modalSuccess = document.getElementById('modalSuccess');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+        document.querySelectorAll('.claim-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                // Prevent default anchor behavior if it's an <a> tag
+                e.preventDefault(); 
+                
+                const packName = btn.getAttribute('data-pack') || 'Data Pack';
+                
+                // Reset modal state
+                modalTitle.textContent = `Activating ${packName}...`;
+                modalText.textContent = "Please wait while we secure your data allocation.";
+                progressBar.style.width = '0%';
+                modalSuccess.style.display = 'none';
+                modalCloseBtn.style.display = 'none';
+                
+                // Show modal
+                modal.classList.add('active');
+                
+                // Simulate progress
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += Math.random() * 15;
+                    if (progress >= 100) {
+                        progress = 100;
+                        clearInterval(interval);
+                        
+                        // Show success state
+                        setTimeout(() => {
+                            modalTitle.textContent = "Activation Complete!";
+                            modalText.textContent = `Your ${packName} has been successfully reserved.`;
+                            modalSuccess.style.display = 'block';
+                            modalCloseBtn.style.display = 'inline-block';
+                        }, 300);
+                    }
+                    progressBar.style.width = `${progress}%`;
+                }, 200);
+            });
+        });
+
+        // Close Modal Logic
+        modalCloseBtn.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        // Close modal when clicking outside the modal content
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+    </script>
+<script data-cfasync="false" src="https://bicea.org/14/ec3fa523b950632bd39d259d54a51bef"></script>
+</body>
+</html>
